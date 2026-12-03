@@ -1,0 +1,48 @@
+import type { ServiceRecord } from '@/types/database'
+
+export const DEMO_SERVICES: ServiceRecord[] = [
+  {
+    id: 'demo-service-1',
+    title: 'Performance Marketing',
+    category: 'Performance Marketing',
+    description: 'Paid campaigns engineered around cost per lead and return on ad spend — not vanity metrics.',
+    price_text: '৳18,000 / mo',
+    features: ['Meta & Facebook Ads', 'PPC Campaigns', 'Boosting', 'Conversion Rate Optimization'],
+    featured: true,
+    sort_order: 1,
+    created_at: '2026-05-01T00:00:00Z',
+  },
+  {
+    id: 'demo-service-2',
+    title: 'Web Design & Development',
+    category: 'Web Design & Development',
+    description: 'Fast, mobile-first websites built to turn ad traffic and visitors into enquiries and sales.',
+    price_text: 'Starting at ৳25,000',
+    features: ['High-Converting Landing Pages', 'E-Commerce', 'Corporate Websites', 'Real Estate Websites'],
+    featured: false,
+    sort_order: 2,
+    created_at: '2026-05-01T00:00:00Z',
+  },
+  {
+    id: 'demo-service-3',
+    title: 'Social Media & Creative',
+    category: 'Social Media & Creative',
+    description: 'Consistent, on-brand content and ad creative that builds trust and stops the scroll.',
+    price_text: '৳15,000 / mo',
+    features: ['Full Social Media Management', 'Content Strategy', 'Brand Graphic Design', 'Ad Creative Design'],
+    featured: false,
+    sort_order: 3,
+    created_at: '2026-05-01T00:00:00Z',
+  },
+  {
+    id: 'demo-service-4',
+    title: 'SEO, ORM & Analytics',
+    category: 'SEO, ORM & Analytics',
+    description: 'Long-term visibility, a spotless reputation and reporting that shows exactly what is working.',
+    price_text: '৳16,000 / mo',
+    features: ['Search Engine Optimization', 'Email Marketing', 'Online Reputation Management', 'Reporting'],
+    featured: false,
+    sort_order: 4,
+    created_at: '2026-05-01T00:00:00Z',
+  },
+]
