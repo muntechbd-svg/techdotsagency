@@ -4,8 +4,9 @@ export const SITE = {
   tagline: 'We Help You To Grow',
   email: 'techdotsagency@gmail.com',
   whatsappNumber: '+8801810304444',
-  phoneDisplay: '+880 1810-304444',
-  phoneHref: 'tel:+8801810304444',
+  whatsappDisplay: '+8801810-304444',
+  phoneDisplay: '+8809697-794444',
+  phoneHref: 'tel:+8809697794444',
   whatsappHref: 'https://wa.me/8801810304444',
   location: 'Mirpur, Dhaka, Bangladesh',
   socials: {

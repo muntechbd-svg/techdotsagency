@@ -4,7 +4,15 @@ import { NAV_LINKS, SITE } from '@/config/site'
 import Container from '@/components/ui/Container'
 import TechDotsLogo from '@/components/TechDotsLogo'
 import NodePattern from '@/components/ui/NodePattern'
-import { FacebookIcon, InstagramIcon, LinkedInIcon, ThreadsIcon, TikTokIcon, XIcon } from '@/components/ui/BrandIcons'
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  ThreadsIcon,
+  TikTokIcon,
+  WhatsAppIcon,
+  XIcon,
+} from '@/components/ui/BrandIcons'
 
 const SERVICE_LINKS = [
   'Performance Marketing',
@@ -101,6 +109,17 @@ export default function Footer() {
                 <a href={SITE.phoneHref} className="flex gap-3 transition hover:text-white">
                   <Phone className="mt-0.5 size-[18px] shrink-0 text-accent" />
                   {SITE.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex gap-3 transition hover:text-white"
+                >
+                  <WhatsAppIcon className="mt-0.5 size-[18px] shrink-0 text-accent" />
+                  {SITE.whatsappDisplay}
                 </a>
               </li>
             </ul>

@@ -25,7 +25,15 @@ const SOCIALS = [
   { label: 'X (Twitter)', href: SITE.socials.x, Icon: XIcon },
 ]
 
-function ContactRow({ icon: Icon, label, children }: { icon: LucideIcon; label: string; children: ReactNode }) {
+function ContactRow({
+  icon: Icon,
+  label,
+  children,
+}: {
+  icon: LucideIcon | (({ className }: { className?: string }) => ReactNode)
+  label: string
+  children: ReactNode
+}) {
   return (
     <li className="flex items-start gap-4">
       <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/10 ring-1 ring-white/15">
@@ -108,9 +116,14 @@ export default function Consultation() {
                     {SITE.email}
                   </a>
                 </ContactRow>
-                <ContactRow icon={Phone} label="Phone">
+                <ContactRow icon={Phone} label="Call">
                   <a href={SITE.phoneHref} className="hover:underline">
                     {SITE.phoneDisplay}
+                  </a>
+                </ContactRow>
+                <ContactRow icon={WhatsAppIcon} label="WhatsApp">
+                  <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                    {SITE.whatsappDisplay}
                   </a>
                 </ContactRow>
               </ul>
