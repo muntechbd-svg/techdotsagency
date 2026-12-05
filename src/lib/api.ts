@@ -1,7 +1,8 @@
 import { POSTS, toPost, type Post } from '@/data/posts'
 import { DEMO_SERVICES } from '@/data/services'
+import { DEMO_FEATURED_WORKS } from '@/data/works'
 import { supabase } from '@/lib/supabase'
-import type { BookingRecord, PostRecord, ServiceRecord } from '@/types/database'
+import type { BookingRecord, FeaturedWorkRecord, PostRecord, ServiceRecord } from '@/types/database'
 
 export async function fetchServices(): Promise<{ data: ServiceRecord[]; fromDb: boolean }> {
   if (!supabase) return { data: DEMO_SERVICES, fromDb: false }
@@ -51,6 +52,23 @@ export async function fetchPostBySlug(slug: string): Promise<Post | null> {
   }
 
   return POSTS.find((p) => p.slug === slug) ?? null
+}
+
+export async function fetchPublishedWorks(): Promise<{ data: FeaturedWorkRecord[]; fromDb: boolean }> {
+  if (!supabase) return { data: DEMO_FEATURED_WORKS, fromDb: false }
+
+  const { data, error } = await supabase
+    .from('featured_works')
+    .select('*')
+    .eq('is_published', true)
+    .order('display_order', { ascending: true })
+    .order('created_at', { ascending: true })
+
+  if (error || !data || data.length === 0) {
+    return { data: DEMO_FEATURED_WORKS, fromDb: false }
+  }
+
+  return { data: data as FeaturedWorkRecord[], fromDb: true }
 }
 
 export async function createBooking(payload: {
@@ -132,7 +150,7 @@ export async function deletePostAdmin(id: string): Promise<void> {
   if (error) throw new Error(error.message)
 }
 
-export async function uploadMediaFile(file: File): Promise<string> {
+export async function uploadMediaFile(file: File, folder: 'posts' | 'works' = 'posts'): Promise<string> {
   if (!supabase) throw new Error('Supabase is not configured.')
 
   const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg'
@@ -141,7 +159,7 @@ export async function uploadMediaFile(file: File): Promise<string> {
     .toLowerCase()
     .replace(/[^a-z0-9-_]/g, '-')
     .slice(0, 40)
-  const filePath = `posts/${Date.now()}-${baseName || 'cover'}.${ext}`
+  const filePath = `${folder}/${Date.now()}-${baseName || 'image'}.${ext}`
 
   const { error } = await supabase.storage.from('media').upload(filePath, file, {
     cacheControl: '3600',
@@ -198,6 +216,56 @@ export async function saveServiceAdmin(
 export async function deleteServiceAdmin(id: string): Promise<void> {
   if (!supabase) throw new Error('Supabase is not configured.')
   const { error } = await supabase.from('services').delete().eq('id', id)
+  if (error) throw new Error(error.message)
+}
+
+export async function fetchAllWorksAdmin(): Promise<FeaturedWorkRecord[]> {
+  if (!supabase) return []
+  const { data, error } = await supabase
+    .from('featured_works')
+    .select('*')
+    .order('display_order', { ascending: true })
+    .order('created_at', { ascending: false })
+  if (error) throw new Error(error.message)
+  return (data ?? []) as FeaturedWorkRecord[]
+}
+
+export async function saveWorkAdmin(
+  payload: Omit<FeaturedWorkRecord, 'id' | 'created_at'> & { id?: string },
+): Promise<FeaturedWorkRecord> {
+  if (!supabase) throw new Error('Supabase is not configured.')
+
+  const record = {
+    category: payload.category.trim(),
+    title: payload.title.trim(),
+    description: payload.description.trim(),
+    image_url: payload.image_url?.trim() || null,
+    metric_primary: payload.metric_primary.trim(),
+    metric_secondary: payload.metric_secondary.trim(),
+    project_url: payload.project_url?.trim() || null,
+    display_order: Number.isFinite(payload.display_order) ? payload.display_order : 0,
+    is_published: payload.is_published,
+  }
+
+  if (payload.id) {
+    const { data, error } = await supabase
+      .from('featured_works')
+      .update(record)
+      .eq('id', payload.id)
+      .select('*')
+      .single()
+    if (error) throw new Error(error.message)
+    return data as FeaturedWorkRecord
+  }
+
+  const { data, error } = await supabase.from('featured_works').insert([record]).select('*').single()
+  if (error) throw new Error(error.message)
+  return data as FeaturedWorkRecord
+}
+
+export async function deleteWorkAdmin(id: string): Promise<void> {
+  if (!supabase) throw new Error('Supabase is not configured.')
+  const { error } = await supabase.from('featured_works').delete().eq('id', id)
   if (error) throw new Error(error.message)
 }
 

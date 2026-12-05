@@ -1,0 +1,43 @@
+import type { FeaturedWorkRecord } from '@/types/database'
+
+export const DEMO_FEATURED_WORKS: FeaturedWorkRecord[] = [
+  {
+    id: 'demo-work-1',
+    category: 'E-Commerce Storefront',
+    title: 'D2C fashion store rebuilt for mobile sales',
+    description: 'A fast Shopify-style storefront with simplified checkout and cash-on-delivery clarity.',
+    image_url: null,
+    metric_primary: '+180% Online Sales',
+    metric_secondary: '1.9s Load Time',
+    project_url: null,
+    display_order: 1,
+    is_published: true,
+    created_at: '2026-05-01T00:00:00Z',
+  },
+  {
+    id: 'demo-work-2',
+    category: 'High-Converting Landing Page',
+    title: 'Real estate lead page that fills the pipeline',
+    description: 'A focused, proof-first landing page connected to Meta Lead Ads and WhatsApp follow-up.',
+    image_url: null,
+    metric_primary: '12.4% Conv. Rate',
+    metric_secondary: '-41% Cost per Lead',
+    project_url: null,
+    display_order: 2,
+    is_published: true,
+    created_at: '2026-05-02T00:00:00Z',
+  },
+  {
+    id: 'demo-work-3',
+    category: 'Meta Ads Lead-Gen Case Study',
+    title: 'Scaling a service brand on Facebook & Instagram',
+    description: 'Structured creative testing and Conversions API tracking to scale spend profitably.',
+    image_url: null,
+    metric_primary: '+215% Leads',
+    metric_secondary: '4.2x ROAS',
+    project_url: null,
+    display_order: 3,
+    is_published: true,
+    created_at: '2026-05-03T00:00:00Z',
+  },
+]

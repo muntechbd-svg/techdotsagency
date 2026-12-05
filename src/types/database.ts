@@ -32,3 +32,17 @@ export interface BookingRecord {
   status: 'new' | 'contacted'
   created_at: string
 }
+
+export interface FeaturedWorkRecord {
+  id: string
+  category: string
+  title: string
+  description: string
+  image_url: string | null
+  metric_primary: string
+  metric_secondary: string
+  project_url: string | null
+  display_order: number
+  is_published: boolean
+  created_at: string
+}

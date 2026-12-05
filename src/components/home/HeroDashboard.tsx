@@ -46,31 +46,35 @@ export default function HeroDashboard() {
         </div>
 
         {/* KPIs */}
-        <div className="mt-5 grid grid-cols-3 gap-3">
-          <div className="rounded-xl bg-brand p-4 text-white">
+        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+          <div className="col-span-2 rounded-xl bg-brand p-3.5 text-white sm:col-span-1 sm:p-4">
             <p className="text-[12px] font-medium text-white/75">ROAS</p>
-            <p className="mt-1 font-display text-[26px] leading-none font-bold tracking-tight">+340%</p>
+            <p className="mt-1 font-display text-[24px] leading-none font-bold tracking-tight sm:text-[26px]">+340%</p>
             <p className="mt-2 text-[11px] text-white/75">4.4x return on spend</p>
           </div>
-          <div className="rounded-xl border border-line p-4">
+          <div className="min-w-0 rounded-xl border border-line p-3.5 sm:p-4">
             <p className="text-[12px] font-medium text-muted">Leads Generated</p>
-            <p className="mt-1 font-display text-[26px] leading-none font-bold tracking-tight text-navy">1,284</p>
+            <p className="mt-1 font-display text-[22px] leading-none font-bold tracking-tight text-navy sm:text-[26px]">
+              1,284
+            </p>
             <p className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-brand">
-              <TrendingUp className="size-3" /> +62% vs last period
+              <TrendingUp className="size-3 shrink-0" /> +62% vs last period
             </p>
           </div>
-          <div className="rounded-xl border border-line p-4">
+          <div className="min-w-0 rounded-xl border border-line p-3.5 sm:p-4">
             <p className="text-[12px] font-medium text-muted">Conversion Rate</p>
-            <p className="mt-1 font-display text-[26px] leading-none font-bold tracking-tight text-navy">7.8%</p>
+            <p className="mt-1 font-display text-[22px] leading-none font-bold tracking-tight text-navy sm:text-[26px]">
+              7.8%
+            </p>
             <p className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-brand">
-              <TrendingUp className="size-3" /> +2.4 pts
+              <TrendingUp className="size-3 shrink-0" /> +2.4 pts
             </p>
           </div>
         </div>
 
         {/* Chart */}
         <div className="mt-3 rounded-xl border border-line p-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-[13px] font-semibold text-navy">Conversion Rate</p>
             <div className="flex items-center gap-3 text-[11px] text-muted">
               <span className="inline-flex items-center gap-1.5">
@@ -138,24 +142,26 @@ export default function HeroDashboard() {
         </div>
       </div>
 
-      {/* Floating accents */}
-      <div className="absolute top-28 -left-10 hidden items-center gap-3 rounded-xl border border-line bg-white py-3 pr-5 pl-3 shadow-float xl:flex">
-        <span className="grid size-9 place-items-center rounded-lg bg-brand-soft text-brand">
-          <Bell className="size-4" />
-        </span>
-        <div>
-          <p className="text-[13px] font-semibold text-navy">New lead captured</p>
-          <p className="text-[11px] text-muted">via Meta Lead Form · just now</p>
-        </div>
-      </div>
-
-      <div className="absolute -right-6 -bottom-6 hidden rounded-xl border border-line bg-white px-4 py-3 shadow-float sm:block">
-        <p className="text-[11px] font-medium text-muted">Cost per Lead</p>
-        <div className="mt-0.5 flex items-center gap-2">
-          <span className="font-display text-xl font-bold tracking-tight text-navy">৳142</span>
-          <span className="inline-flex items-center gap-0.5 rounded-md bg-accent/10 px-1.5 py-0.5 text-[11px] font-semibold text-cyan-700">
-            <TrendingDown className="size-3" /> 38%
+      {/* Docked status & CPL cards below dashboard so nothing underneath is overlapped */}
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3 rounded-xl border border-line bg-white py-2.5 pr-4 pl-3 shadow-card">
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand">
+            <Bell className="size-4" />
           </span>
+          <div>
+            <p className="text-[13px] font-semibold text-navy">New lead captured</p>
+            <p className="text-[11px] text-muted">via Meta Lead Form · just now</p>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-4 rounded-xl border border-line bg-white px-4 py-2.5 shadow-card sm:block">
+          <p className="text-[11px] font-medium text-muted">Cost per Lead</p>
+          <div className="mt-0.5 flex items-center gap-2">
+            <span className="font-display text-xl font-bold tracking-tight text-navy">৳142</span>
+            <span className="inline-flex items-center gap-0.5 rounded-md bg-accent/10 px-1.5 py-0.5 text-[11px] font-semibold text-cyan-700">
+              <TrendingDown className="size-3" /> 38%
+            </span>
+          </div>
         </div>
       </div>
     </div>
